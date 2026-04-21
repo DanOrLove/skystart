@@ -94,7 +94,7 @@ class StarMapRenderer {
         // Расчет местного звездного времени
         const lst = this.astroCalculator.calculateLocalSiderealTime(date);
         
-        // Получение каталога звезд
+        // Получение каталога звезд из Hipparcos
         const starCatalog = getStarCatalog();
         
         // Преобразование координат звезд и фильтрация видимых
@@ -254,6 +254,7 @@ class StarMapRenderer {
     
     /**
      * Отрисовка созвездий
+     * Использует новую структуру данных с HIP номерами звезд
      */
     drawConstellations() {
         const connections = getConstellationConnections();
@@ -262,10 +263,17 @@ class StarMapRenderer {
         this.ctx.lineWidth = 1;
         this.ctx.setLineDash([5, 5]);
         
-        for (const [constellationName, lines] of Object.entries(connections)) {
-            for (const [starIndex1, starIndex2] of lines) {
-                const star1 = this.visibleStars.find(s => s.index === starIndex1);
-                const star2 = this.visibleStars.find(s => s.index === starIndex2);
+        // Проход по всем созвездиям
+        for (const [constellationName, data] of Object.entries(connections)) {
+            // Получаем звезды этого созвездия
+            const constellationStars = data.stars.map(hip => 
+                this.visibleStars.find(s => s.hip === hip)
+            ).filter(star => star !== undefined);
+            
+            // Рисуем линии между звездами
+            for (const [idx1, idx2] of data.lines) {
+                const star1 = constellationStars[idx1];
+                const star2 = constellationStars[idx2];
                 
                 if (star1 && star2) {
                     const pos1 = this.sphericalToCartesian(star1.azimuth, star1.altitude);
@@ -276,6 +284,17 @@ class StarMapRenderer {
                     this.ctx.lineTo(pos2.x, pos2.y);
                     this.ctx.stroke();
                 }
+            }
+            
+            // Подписываем созвездие
+            if (constellationStars.length > 0) {
+                const centerStar = constellationStars[Math.floor(constellationStars.length / 2)];
+                const pos = this.sphericalToCartesian(centerStar.azimuth, centerStar.altitude);
+                
+                this.ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+                this.ctx.font = '12px "Golos Text", sans-serif';
+                this.ctx.textAlign = 'center';
+                this.ctx.fillText(constellationName, pos.x, pos.y - 15);
             }
         }
         
