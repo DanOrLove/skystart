@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта Звездного Неба - Персональный Подарок</title>
+    <meta name="description" content="Создайте персональную карту звездного неба на любую дату и место">
+    
+    <!-- Подключаем шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Основные стили -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <span class="logo-text">StarMap</span>
+            </a>
+            <nav class="main-menu">
+                <a href="#how-it-works">Как это работает</a>
+                <a href="#examples">Примеры</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <!-- Секция с конструктором карты -->
+        <section class="starmap-builder">
+            <div class="container">
+                <h1>Карта Звездного Неба</h1>
+                <p class="subtitle">Создайте уникальную карту звездного неба на важную для вас дату</p>
+                
+                <!-- Форма ввода данных -->
+                <div class="input-form">
+                    <!-- Выбор даты и времени -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event-date">Дата события:</label>
+                            <input type="date" id="event-date">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="event-time">Время:</label>
+                            <input type="time" id="event-time" value="20:00">
+                        </div>
+                    </div>
+                    
+                    <!-- Выбор местоположения -->
+                    <div class="form-group location-group">
+                        <label for="location-input">Место события:</label>
+                        <div class="location-input-wrapper">
+                            <input type="text" id="location-input" placeholder="Город, страна" value="Москва, Россия">
+                            <button class="geo-btn" id="geo-location" title="Использовать мое местоположение">
+                                📍
+                            </button>
+                        </div>
+                        <div class="coordinates-info">
+                            <span>Широта: <b id="lat-display">55.7558</b></span>
+                            <span>Долгота: <b id="lng-display">37.6173</b></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Дополнительные опции -->
+                    <div class="form-group">
+                        <label for="event-title">Название события (опционально):</label>
+                        <input type="text" id="event-title" placeholder="Например: День Свадьбы">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="event-text">Текст на карте (опционально):</label>
+                        <textarea id="event-text" placeholder="Ваши пожелания или важная дата" rows="3"></textarea>
+                    </div>
+                    
+                    <!-- Кнопка генерации -->
+                    <button class="generate-btn" id="generate-map">
+                        ✨ Создать карту звездного неба
+                    </button>
+                </div>
+                
+                <!-- Область предпросмотра карты -->
+                <div class="map-preview" id="map-preview">
+                    <div class="map-canvas-container">
+                        <canvas id="star-map-canvas" width="800" height="800"></canvas>
+                    </div>
+                    
+                    <!-- Элементы управления картой -->
+                    <div class="map-controls">
+                        <button class="control-btn" id="rotate-map" title="Вращать карту">
+                            🔄
+                        </button>
+                        <button class="control-btn" id="toggle-constellations" title="Показать/скрыть созвездия">
+                            ⭐
+                        </button>
+                        <button class="control-btn" id="toggle-grid" title="Показать/скрыть сетку">
+                            #
+                        </button>
+                    </div>
+                    
+                    <!-- Компас -->
+                    <div class="compass" id="compass">
+                        <div class="compass-arrow"></div>
+                        <span class="compass-n">N</span>
+                        <span class="compass-s">S</span>
+                        <span class="compass-e">E</span>
+                        <span class="compass-w">W</span>
+                    </div>
+                </div>
+                
+                <!-- Кнопки действий -->
+                <div class="action-buttons">
+                    <button class="action-btn download-btn" id="download-png">
+                        📥 Скачать PNG
+                    </button>
+                    <button class="action-btn download-btn" id="download-pdf">
+                        📄 Скачать PDF
+                    </button>
+                    <button class="action-btn print-btn" id="print-map">
+                        🖨️ Печать
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Секция "Как это работает" -->
+        <section class="how-it-works" id="how-it-works">
+            <div class="container">
+                <h2>Как это работает</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Выберите дату</h3>
+                        <p>Укажите любую важную дату: день рождения, свадьбу, первое свидание</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Укажите место</h3>
+                        <p>Введите город или используйте ваше текущее местоположение</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Получите карту</h3>
+                        <p>Система покажет точное расположение звезд в выбранный момент</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h3>Сохраните</h3>
+                        <p>Скачайте карту в высоком качестве для печати или подарка</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Секция с примерами -->
+        <section class="examples" id="examples">
+            <div class="container">
+                <h2>Примеры карт</h2>
+                <div class="examples-grid">
+                    <div class="example-card">
+                        <div class="example-placeholder">
+                            <span>🌟</span>
+                        </div>
+                        <p>День свадьбы</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-placeholder">
+                            <span>👶</span>
+                        </div>
+                        <p>Рождение ребенка</p>
+                    </div>
+                    <div class="example-card">
+                        <div class="example-placeholder">
+                            <span>🎉</span>
+                        </div>
+                        <p>Юбилей</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-text">StarMap</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#">О проекте</a>
+                    <a href="#">Контакты</a>
+                    <a href="#">Политика конфиденциальности</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключаем скрипты -->
+    <script src="js/astronomy.js"></script>
+    <script src="js/star-map.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
