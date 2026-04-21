@@ -1,0 +1,625 @@
+/* ============================================
+   ОСНОВНЫЕ СТИЛИ ДЛЯ КАРТЫ ЗВЕЗДНОГО НЕБА
+   ============================================ */
+
+/* Сброс стилей и базовые настройки */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Цветовая палитра */
+    --primary-color: #1a1a2e;
+    --secondary-color: #16213e;
+    --accent-color: #e94560;
+    --text-color: #ffffff;
+    --text-muted: #a0a0a0;
+    --border-color: #2a2a4e;
+    --gradient-start: #0f0f1a;
+    --gradient-end: #1a1a3e;
+    
+    /* Размеры */
+    --container-width: 1200px;
+    --header-height: 70px;
+    
+    /* Шрифты */
+    --font-main: 'Golos Text', sans-serif;
+    --font-heading: 'Unbounded', sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Контейнер для центрирования контента */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ============================================
+   ШАПКА САЙТА
+   ============================================ */
+.header {
+    height: var(--header-height);
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.logo-text {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 0%, #a0a0ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.main-menu {
+    display: flex;
+    gap: 30px;
+}
+
+.main-menu a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.main-menu a:hover {
+    color: var(--accent-color);
+}
+
+.main-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+.main-menu a:hover::after {
+    width: 100%;
+}
+
+/* ============================================
+   ОСНОВНОЙ КОНТЕНТ
+   ============================================ */
+.main-content {
+    padding-top: calc(var(--header-height) + 40px);
+}
+
+/* ============================================
+   СЕКЦИЯ КОНСТРУКТОРА КАРТЫ
+   ============================================ */
+.starmap-builder {
+    padding: 40px 0;
+}
+
+.starmap-builder h1 {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #fff 0%, #b8b8ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+/* Форма ввода данных */
+.input-form {
+    background: rgba(22, 33, 62, 0.5);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 40px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(15, 15, 26, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-color);
+    font-family: var(--font-main);
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.1);
+}
+
+.location-input-wrapper {
+    display: flex;
+    gap: 10px;
+}
+
+.location-input-wrapper input {
+    flex: 1;
+}
+
+.geo-btn {
+    padding: 12px 20px;
+    background: rgba(233, 69, 96, 0.2);
+    border: 1px solid var(--accent-color);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.geo-btn:hover {
+    background: rgba(233, 69, 96, 0.3);
+    transform: scale(1.05);
+}
+
+.coordinates-info {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.coordinates-info b {
+    color: var(--accent-color);
+}
+
+/* Кнопка генерации */
+.generate-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--accent-color) 0%, #ff6b8b 100%);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.generate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+}
+
+.generate-btn:active {
+    transform: translateY(0);
+}
+
+/* ============================================
+   ПРЕДПРОСМОТР КАРТЫ
+   ============================================ */
+.map-preview {
+    position: relative;
+    background: rgba(15, 15, 26, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    display: none; /* Скрыто по умолчанию, показывается после генерации */
+}
+
+.map-preview.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.map-canvas-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+#star-map-canvas {
+    max-width: 100%;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 0 50px rgba(100, 100, 255, 0.2);
+}
+
+/* Элементы управления картой */
+.map-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.control-btn {
+    width: 50px;
+    height: 50px;
+    background: rgba(22, 33, 62, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.control-btn:hover {
+    background: rgba(233, 69, 96, 0.2);
+    border-color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+/* Компас */
+.compass {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    width: 80px;
+    height: 80px;
+    background: rgba(22, 33, 62, 0.9);
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.compass-arrow {
+    position: absolute;
+    width: 2px;
+    height: 30px;
+    background: var(--accent-color);
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.compass-n {
+    position: absolute;
+    top: 5px;
+    color: var(--accent-color);
+}
+
+.compass-s {
+    position: absolute;
+    bottom: 5px;
+}
+
+.compass-e {
+    position: absolute;
+    right: 10px;
+}
+
+.compass-w {
+    position: absolute;
+    left: 10px;
+}
+
+/* ============================================
+   КНОПКИ ДЕЙСТВИЙ
+   ============================================ */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 14px 28px;
+    background: rgba(22, 33, 62, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-color);
+    font-family: var(--font-main);
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-btn:hover {
+    background: rgba(233, 69, 96, 0.2);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+.download-btn {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    border: none;
+}
+
+.download-btn:hover {
+    background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+}
+
+.print-btn {
+    background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+    border: none;
+}
+
+.print-btn:hover {
+    background: linear-gradient(135deg, #1976D2 0%, #1565C0 100%);
+}
+
+/* ============================================
+   СЕКЦИЯ "КАК ЭТО РАБОТАЕТ"
+   ============================================ */
+.how-it-works {
+    padding: 80px 0;
+    background: rgba(22, 33, 62, 0.3);
+}
+
+.how-it-works h2 {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.step-card {
+    background: rgba(15, 15, 26, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-color);
+    box-shadow: 0 10px 30px rgba(233, 69, 96, 0.2);
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--accent-color) 0%, #ff6b8b 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 auto 20px;
+}
+
+.step-card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.step-card p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* ============================================
+   СЕКЦИЯ С ПРИМЕРАМИ
+   ============================================ */
+.examples {
+    padding: 80px 0;
+}
+
+.examples h2 {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.examples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.example-card {
+    background: rgba(15, 15, 26, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.example-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+}
+
+.example-placeholder {
+    width: 100%;
+    aspect-ratio: 1;
+    background: radial-gradient(circle, #1a1a3e 0%, #0f0f1a 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    margin-bottom: 15px;
+    border: 2px solid var(--border-color);
+}
+
+.example-card p {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* ============================================
+   ПОДВАЛ
+   ============================================ */
+.footer {
+    background: rgba(15, 15, 26, 0.95);
+    border-top: 1px solid var(--border-color);
+    padding: 40px 0;
+    margin-top: 80px;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--text-color);
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+@media (max-width: 768px) {
+    .header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .main-menu {
+        gap: 15px;
+    }
+    
+    .starmap-builder h1 {
+        font-size: 32px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .action-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-menu {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .compass {
+        width: 60px;
+        height: 60px;
+        font-size: 12px;
+    }
+}
